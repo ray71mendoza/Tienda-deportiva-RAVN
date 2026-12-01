@@ -1,0 +1,375 @@
+---
+import CollectionCard from '@/components/CollectionCard.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const data = await getStoreData();
+const { site, homePage, collections, categories, products, services, faqs, socialProjects } =
+  data;
+
+const featuredProducts = products
+  .filter((p) => p.featured)
+  .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
+  .slice(0, 8);
+
+const confirmedServices = services.filter((s) => s.status === 'confirmed');
+const homeFaqs = faqs.slice(0, 4);
+---
+
+<BaseLayout
+  title={site.seoDefaultTitle}
+  description={site.seoDefaultDescription}
+  canonicalPath="/"
+>
+  <!-- 1. Hero Section -->
+  <section class="relative overflow-hidden bg-[#111511] text-[#f7f6f0]">
+    <div class="pitch-grid-bg absolute inset-0 opacity-60" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+      <div class="space-y-6 lg:col-span-6">
+        <p class="inline-flex items-center gap-2 rounded-xs border border-[#f2cd24]/40 bg-[#125c36]/30 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+          {homePage.heroEyebrow}
+        </p>
+
+        <h1 class="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#f7f6f0] sm:text-6xl lg:text-7xl">
+          {homePage.heroHeadline}
+        </h1>
+
+        <p class="max-w-xl text-base leading-relaxed text-[#d7dcd3] sm:text-lg">
+          {homePage.heroSubtitle}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href={homePage.heroPrimaryCtaHref} class="btn-primary">
+            {homePage.heroPrimaryCtaLabel}
+          </a>
+          <a href={homePage.heroSecondaryCtaHref} class="btn-outline-light">
+            {homePage.heroSecondaryCtaLabel}
+          </a>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-4 border-t border-[#2a332a] pt-6 text-xs sm:grid-cols-3">
+          <div>
+            <dt class="font-bold uppercase tracking-wider text-[#f2cd24]">Pedidos directos</dt>
+            <dd class="mt-1 text-[#cfd4cb]">Solicitud ordenada por WhatsApp</dd>
+          </div>
+          <div>
+            <dt class="font-bold uppercase tracking-wider text-[#f2cd24]">Taller propio</dt>
+            <dd class="mt-1 text-[#cfd4cb]">DTF, sublimación, estampado y confección</dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <dt class="font-bold uppercase tracking-wider text-[#f2cd24]">Origen local</dt>
+            <dd class="mt-1 text-[#cfd4cb]">{site.city}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="relative overflow-hidden rounded-sm border border-[#2a332a] bg-[#161c16] shadow-2xl">
+          <img
+            src={homePage.heroImage.url}
+            alt={homePage.heroImage.alt}
+            width={homePage.heroImage.width}
+            height={homePage.heroImage.height}
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[16/10] w-full object-cover"
+          />
+          {
+            homePage.heroImage.isIllustrative && site.environment === 'preview' && (
+              <span class="absolute bottom-3 right-3 rounded-xs bg-[#111511]/85 px-2.5 py-1 text-[11px] font-semibold text-[#e2e5de]">
+                Imagen editorial ilustrativa
+              </span>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Main Merchandise Collections Entry Points -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="colecciones-heading">
+    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+          Explora por identidad
+        </p>
+        <h2
+          id="colecciones-heading"
+          class="mt-1 font-display text-4xl font-extrabold uppercase text-[#111511] sm:text-5xl"
+        >
+          Nuestras colecciones
+        </h2>
+      </div>
+      <a
+        href="/tienda"
+        class="text-sm font-bold text-[#125c36] underline underline-offset-4 hover:text-[#0c4226]"
+      >
+        Explorar todo el catálogo ({products.length}) →
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        collections.map((collection) => (
+          <CollectionCard
+            collection={collection}
+            productCount={
+              products.filter((p) => p.collectionSlugs.includes(collection.slug))
+                .length
+            }
+          />
+        ))
+      }
+    </div>
+
+    <!-- Quick Garment Category Strip -->
+    <div class="mt-8 flex flex-wrap items-center gap-2 border-t border-[#d9d8ce] pt-6">
+      <span class="mr-2 text-xs font-bold uppercase tracking-wider text-[#565d54]">
+        Categorías:
+      </span>
+      {
+        categories.map((cat) => (
+          <a
+            href={`/categorias/${cat.slug}`}
+            class="inline-flex min-h-[38px] items-center rounded-sm border border-[#d9d8ce] bg-white px-3.5 text-xs font-bold text-[#111511] transition-colors hover:border-[#125c36] hover:bg-[#e8f2ec] hover:text-[#125c36]"
+          >
+            {cat.name}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 3. Curated Featured Products Grid -->
+  <section class="border-y border-[#d9d8ce] bg-[#efeee6]/65 py-14" aria-labelledby="destacados-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+            Selección destacada
+          </p>
+          <h2
+            id="destacados-heading"
+            class="mt-1 font-display text-4xl font-extrabold uppercase text-[#111511] sm:text-5xl"
+          >
+            Prendas para llevar a la tribuna
+          </h2>
+        </div>
+        <a href="/tienda" class="btn-outline text-sm">
+          Ver catálogo completo
+        </a>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          featuredProducts.map((product) => (
+            <ProductCard
+              product={product}
+              showDemoBadge={site.environment === 'preview'}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Full-Width Editorial Collection Story -->
+  <section class="bg-[#125c36] text-white" aria-labelledby="historia-coleccion-heading">
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-16">
+      <div class="overflow-hidden rounded-sm border border-white/15 bg-[#0c4226] lg:col-span-6">
+        <img
+          src={homePage.editorialStoryImage.url}
+          alt={homePage.editorialStoryImage.alt}
+          width={homePage.editorialStoryImage.width}
+          height={homePage.editorialStoryImage.height}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[16/10] w-full object-cover"
+        />
+      </div>
+      <div class="space-y-4 lg:col-span-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+          {homePage.editorialStoryEyebrow}
+        </p>
+        <h2
+          id="historia-coleccion-heading"
+          class="font-display text-4xl font-extrabold uppercase leading-none text-white sm:text-5xl"
+        >
+          {homePage.editorialStoryHeadline}
+        </h2>
+        <p class="text-base leading-relaxed text-[#e6f1eb]">
+          {homePage.editorialStoryBody}
+        </p>
+        <div class="pt-2">
+          <a href={homePage.editorialStoryCtaHref} class="btn-primary">
+            {homePage.editorialStoryCtaLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Workshop Overview (Six Confirmed Services) -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="taller-heading">
+    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+          {homePage.workshopSectionEyebrow}
+        </p>
+        <h2
+          id="taller-heading"
+          class="mt-1 font-display text-4xl font-extrabold uppercase text-[#111511] sm:text-5xl"
+        >
+          {homePage.workshopSectionHeadline}
+        </h2>
+        <p class="mt-2 text-base leading-relaxed text-[#565d54]">
+          {homePage.workshopSectionBody}
+        </p>
+      </div>
+      <a href="/taller#cotizar" class="btn-green shrink-0">
+        Cotizar mi proyecto
+      </a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {confirmedServices.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <!-- 6. Organization & Community Introduction -->
+  <section class="border-y border-[#d9d8ce] bg-[#111511] py-14 text-[#f7f6f0]" aria-labelledby="comunidad-heading">
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="space-y-4 lg:col-span-7">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+          {homePage.communitySectionEyebrow}
+        </p>
+        <h2
+          id="comunidad-heading"
+          class="font-display text-4xl font-extrabold uppercase leading-none sm:text-5xl"
+        >
+          {homePage.communitySectionHeadline}
+        </h2>
+        <p class="text-base leading-relaxed text-[#d2d5ce]">
+          {homePage.communitySectionBody}
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="/la-barra" class="btn-primary">
+            Conocer la iniciativa
+          </a>
+          <a href="/labor-social" class="btn-outline-light">
+            Ver labor social ({socialProjects.length})
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-sm border border-[#2a332a] bg-[#161c16] p-6 lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+          Transparencia editorial
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[#cfd4cb]">
+          {
+            socialProjects.length > 0
+              ? `Actualmente hay ${socialProjects.length} iniciativas comunitarias verificadas disponibles para consulta.`
+              : 'Estamos preparando este espacio para compartir nuestros proyectos comunitarios con información y registros verificados por el equipo.'
+          }
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Practical Purchase Process (Honest WhatsApp Flow) -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8" aria-labelledby="como-pedir-heading">
+    <div class="mb-8 max-w-2xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+        Cómo funciona
+      </p>
+      <h2
+        id="como-pedir-heading"
+        class="mt-1 font-display text-4xl font-extrabold uppercase text-[#111511] sm:text-5xl"
+      >
+        Pide sin complicaciones en tres pasos
+      </h2>
+    </div>
+
+    <ol class="grid gap-5 md:grid-cols-3">
+      <li class="rounded-sm border border-[#d9d8ce] bg-white p-6">
+        <span class="font-display text-4xl font-extrabold text-[#125c36]">01</span>
+        <h3 class="mt-2 font-display text-2xl font-bold uppercase text-[#111511]">
+          Arma tu lista de pedido
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#565d54]">
+          Elige tus prendas, verifica la talla y el color disponibles y agrégalas a tu lista. Puedes revisar el subtotal estimado de productos en pesos colombianos (COP).
+        </p>
+      </li>
+      <li class="rounded-sm border border-[#d9d8ce] bg-white p-6">
+        <span class="font-display text-4xl font-extrabold text-[#125c36]">02</span>
+        <h3 class="mt-2 font-display text-2xl font-bold uppercase text-[#111511]">
+          Envía tu solicitud por WhatsApp
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#565d54]">
+          Al presionar “Pedir por WhatsApp” generamos automáticamente el mensaje con cada referencia y su enlace. El sitio no procesa pagos ni descuenta inventario automáticamente.
+        </p>
+      </li>
+      <li class="rounded-sm border border-[#d9d8ce] bg-white p-6">
+        <span class="font-display text-4xl font-extrabold text-[#125c36]">03</span>
+        <h3 class="mt-2 font-display text-2xl font-bold uppercase text-[#111511]">
+          Confirmamos entrega y pago
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#565d54]">
+          Por el chat validamos existencias vigentes, acordamos la entrega en Cartagena o envío a otra ciudad y confirmamos el medio de pago antes de despachar o confeccionar.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 8. FAQs & Final Contact Action -->
+  <section class="border-t border-[#d9d8ce] bg-white py-14" aria-labelledby="faq-home-heading">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="space-y-4 lg:col-span-5">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+          Preguntas frecuentes
+        </p>
+        <h2
+          id="faq-home-heading"
+          class="font-display text-4xl font-extrabold uppercase text-[#111511]"
+        >
+          Dudas comunes antes de pedir
+        </h2>
+        <p class="text-sm leading-relaxed text-[#565d54]">
+          ¿Buscas un pedido grupal para tu parche, equipo de barrio o tienes dudas sobre tallas? Escríbenos directamente.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="/preguntas-frecuentes" class="btn-outline text-sm">
+            Ver todas las preguntas
+          </a>
+          <a href="/contacto" class="btn-green text-sm">
+            Ir a contacto
+          </a>
+        </div>
+      </div>
+
+      <div class="divide-y divide-[#d9d8ce] border-y border-[#d9d8ce] lg:col-span-7">
+        {
+          homeFaqs.map((item) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-[#111511] hover:text-[#125c36]">
+                <span>{item.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="text-xl font-bold text-[#125c36] transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#565d54]">
+                {item.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

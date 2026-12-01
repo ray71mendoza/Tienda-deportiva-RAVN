@@ -1,0 +1,22 @@
+---
+import type { Product } from '@/domain/types';
+import { formatProductPrice } from '@/lib/pricing';
+
+interface Props {
+  product: Pick<Product, 'priceMode' | 'basePriceCop' | 'variants'>;
+  size?: 'sm' | 'lg';
+}
+
+const { product, size = 'sm' } = Astro.props;
+const formatted = formatProductPrice(product);
+---
+
+<span
+  class:list={[
+    'font-extrabold tracking-tight',
+    formatted.isQuoteOnly ? 'text-[#125c36]' : 'text-[#111511]',
+    size === 'lg' ? 'text-2xl sm:text-3xl' : 'text-base',
+  ]}
+>
+  {formatted.label}
+</span>

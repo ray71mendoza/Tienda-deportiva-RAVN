@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#EFEEE6"/>
+  <rect width="800" height="1000" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="760" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="960" x2="760" y2="960" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <rect x="150" y="190" width="220" height="220" rx="28" fill="#125C36" stroke="#F7F6F0" stroke-width="14"/>
+    <circle cx="260" cy="300" r="64" fill="#F2CD24"/>
+    <rect x="235" y="275" width="50" height="50" fill="#151A15" transform="rotate(45 260 300)"/>
+
+    <polygon points="540,180 650,245 650,375 540,440 430,375 430,245" fill="#151A15" stroke="#F7F6F0" stroke-width="14"/>
+    <polygon points="540,225 612,268 612,352 540,395 468,352 468,268" fill="#F2CD24"/>
+    <polygon points="540,260 580,284 580,336 540,360 500,336 500,284" fill="#125C36"/>
+
+    <rect x="180" y="480" width="440" height="165" rx="82" fill="#F2CD24" stroke="#F7F6F0" stroke-width="14"/>
+    <rect x="225" y="522" width="350" height="80" rx="40" fill="#125C36"/>
+    <rect x="265" y="552" width="270" height="20" rx="10" fill="#F2CD24"/>
+
+    <circle cx="290" cy="755" r="82" fill="#151A15" stroke="#F7F6F0" stroke-width="14"/>
+    <circle cx="290" cy="755" r="46" fill="#125C36"/>
+    <rect x="445" y="690" width="185" height="130" rx="22" fill="#125C36" stroke="#F7F6F0" stroke-width="14"/>
+    <path d="M 475 755 L 600 755" stroke="#F2CD24" stroke-width="24" stroke-linecap="round"/>
+  
+  </g>
+</svg>

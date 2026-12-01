@@ -1,0 +1,118 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const data = await getStoreData();
+  return data.socialProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const data = await getStoreData();
+const { site } = data;
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'La barra y labor social', href: '/la-barra' },
+  { label: 'Labor social', href: '/labor-social' },
+  { label: project.title },
+];
+---
+
+<BaseLayout
+  title={`${project.title} | Labor social | ${site.brandName}`}
+  description={project.summary}
+  canonicalPath={`/labor-social/${project.slug}`}
+  ogImage={project.coverImage?.url}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+    <Breadcrumbs items={breadcrumbs} />
+    <header class="space-y-3 border-b border-[#d9d8ce] pb-6">
+      <div class="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wider text-[#125c36]">
+        <span>{project.status}</span>
+        {project.period && <span>· {project.period}</span>}
+        {project.location && <span>· {project.location}</span>}
+      </div>
+      <h1 class="font-display text-4xl font-extrabold uppercase text-[#111511] sm:text-5xl">
+        {project.title}
+      </h1>
+      <p class="text-base leading-relaxed text-[#565d54]">{project.summary}</p>
+    </header>
+
+    {
+      project.coverImage && (
+        <figure class="my-8 overflow-hidden rounded-sm border border-[#d9d8ce] bg-white">
+          <img
+            src={project.coverImage.url}
+            alt={project.coverImage.alt}
+            width={project.coverImage.width}
+            height={project.coverImage.height}
+            class="aspect-[16/9] w-full object-cover"
+          />
+          {project.coverImage.caption && (
+            <figcaption class="px-4 py-2 text-xs text-[#565d54]">
+              {project.coverImage.caption}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
+
+    <div class="space-y-4 text-base leading-relaxed text-[#353b34]">
+      {project.body.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    {
+      project.approvedOutcomes && project.approvedOutcomes.length > 0 && (
+        <section class="mt-8 rounded-sm border border-[#b7dec5] bg-[#e8f2ec] p-6">
+          <h2 class="font-display text-2xl font-bold uppercase text-[#0d4b2a]">
+            Resultados verificados
+          </h2>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[#0d4b2a]">
+            {project.approvedOutcomes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      project.gallery && project.gallery.length > 0 && (
+        <section class="mt-10 grid gap-4 sm:grid-cols-2">
+          {project.gallery.map((img) => (
+            <figure class="overflow-hidden rounded-sm border border-[#d9d8ce] bg-white">
+              <img
+                src={img.url}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              {img.caption && (
+                <figcaption class="px-3 py-2 text-xs text-[#565d54]">
+                  {img.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    <div class="mt-10 flex flex-wrap gap-3 border-t border-[#d9d8ce] pt-6">
+      <a href="/labor-social" class="btn-outline text-sm">
+        ← Volver a proyectos
+      </a>
+      <a href="/contacto" class="btn-green text-sm">
+        Contactar sobre esta iniciativa
+      </a>
+    </div>
+  </article>
+</BaseLayout>

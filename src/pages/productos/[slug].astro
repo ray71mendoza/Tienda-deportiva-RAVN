@@ -1,0 +1,206 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProductCard from '@/components/ProductCard.astro';
+import { getRelatedProducts, getStoreData } from '@/data/content-source';
+import ProductGallery from '@/features/product/ProductGallery';
+import ProductPurchasePanel from '@/features/product/ProductPurchasePanel';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { audienceLabel } from '@/lib/format';
+import { buildProductJsonLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  const data = await getStoreData();
+  return data.products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const data = await getStoreData();
+const { site, categories, collections, products } = data;
+
+const category = categories.find((c) => c.slug === product.categorySlug);
+const productCollections = collections.filter((c) =>
+  product.collectionSlugs.includes(c.slug),
+);
+const relatedProducts = getRelatedProducts(product, products, 4);
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tienda', href: '/tienda' },
+  ...(category
+    ? [{ label: category.name, href: `/categorias/${category.slug}` }]
+    : []),
+  { label: product.name },
+];
+
+const productJsonLd = buildProductJsonLd(product, site);
+
+const specRows = [
+  { label: 'Material', value: product.specifications.material },
+  { label: 'Calce / Corte', value: product.specifications.fit },
+  { label: 'Medidas referenciales', value: product.specifications.dimensions },
+  { label: 'Modo de producción', value: product.specifications.productionMode },
+  { label: 'Cuidados', value: product.specifications.care },
+  { label: 'Público', value: audienceLabel(product.audience) },
+].filter((row): row is { label: string; value: string } => Boolean(row.value));
+---
+
+<BaseLayout
+  title={`${product.name} | ${site.brandName}`}
+  description={product.shortDescription}
+  canonicalPath={`/productos/${product.slug}`}
+  ogImage={product.images[0]?.url}
+  breadcrumbs={breadcrumbs}
+  structuredData={productJsonLd}
+>
+  <article class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Left: Product Gallery -->
+      <div class="lg:col-span-6">
+        <ProductGallery
+          client:load
+          images={product.images}
+          productName={product.name}
+          isDemoPreview={site.environment === 'preview'}
+        />
+      </div>
+
+      <!-- Right: Details & Variant Purchase Panel -->
+      <div class="space-y-6 lg:col-span-6">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            {
+              productCollections.map((col) => (
+                <a
+                  href={`/colecciones/${col.slug}`}
+                  class="rounded-xs bg-[#e8f2ec] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#125c36] hover:bg-[#125c36] hover:text-white"
+                >
+                  {col.name}
+                </a>
+              ))
+            }
+            {
+              product.badge && (
+                <span class="rounded-xs bg-[#111511] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#f2cd24]">
+                  {product.badge}
+                </span>
+              )
+            }
+          </div>
+
+          <h1 class="font-display text-4xl font-extrabold uppercase leading-none text-[#111511] sm:text-5xl">
+            {product.name}
+          </h1>
+
+          <p class="text-base leading-relaxed text-[#565d54]">
+            {product.shortDescription}
+          </p>
+        </div>
+
+        <ProductPurchasePanel
+          client:load
+          product={product}
+          siteUrl={site.siteUrl}
+          whatsappNumber={site.whatsappNumber}
+          isDemoPreview={site.environment === 'preview'}
+        />
+
+        <!-- Full Description & Structured Specifications -->
+        <div class="space-y-5 border-t border-[#d9d8ce] pt-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold uppercase text-[#111511]">
+              Detalles de la referencia
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-[#353b34]">
+              {product.description}
+            </p>
+            {
+              product.customizationNote && (
+                <p class="mt-3 rounded-xs border border-[#d9d8ce] bg-white px-3.5 py-2.5 text-xs text-[#353b34]">
+                  <strong>Personalización en taller:</strong>{' '}
+                  {product.customizationNote}
+                </p>
+              )
+            }
+          </div>
+
+          {
+            specRows.length > 0 && (
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+                  Especificaciones
+                </h3>
+                <dl class="mt-2.5 divide-y divide-[#e3e2d8] rounded-sm border border-[#d9d8ce] bg-white text-sm">
+                  {specRows.map((row) => (
+                    <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-3">
+                      <dt class="font-bold text-[#111511]">{row.label}</dt>
+                      <dd class="text-[#565d54] sm:col-span-2">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )
+          }
+
+          <div class="rounded-sm border border-[#d9d8ce] bg-white p-4 text-xs leading-relaxed text-[#565d54]">
+            <p class="font-bold text-[#111511]">
+              Entregas y cambios en {site.city}
+            </p>
+            <p class="mt-1">
+              {site.deliverySummary ??
+                'Consulta cobertura, modalidades de entrega y condiciones vigentes de cambio directamente por WhatsApp antes de cerrar tu solicitud.'}
+            </p>
+            <a
+              href="/envios-y-cambios"
+              class="mt-2 inline-block font-bold text-[#125c36] underline underline-offset-4"
+            >
+              Ver información de envíos y cambios
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    {
+      relatedProducts.length > 0 && (
+        <section
+          aria-labelledby="relacionados-heading"
+          class="mt-16 border-t border-[#d9d8ce] pt-12"
+        >
+          <div class="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-[#125c36]">
+                También te puede interesar
+              </p>
+              <h2
+                id="relacionados-heading"
+                class="mt-1 font-display text-3xl font-extrabold uppercase text-[#111511] sm:text-4xl"
+              >
+                Referencias relacionadas
+              </h2>
+            </div>
+            <a
+              href="/tienda"
+              class="text-sm font-bold text-[#125c36] underline underline-offset-4"
+            >
+              Ver todo
+            </a>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedProducts.map((rel) => (
+              <ProductCard
+                product={rel}
+                showDemoBadge={site.environment === 'preview'}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

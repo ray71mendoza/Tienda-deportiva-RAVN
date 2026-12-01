@@ -1,0 +1,50 @@
+{
+  "name": "tienda-auriverde-cartagena",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "studio"
+  ],
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:prod": "node scripts/verify-production.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "studio:dev": "npm --workspace=studio run dev",
+    "studio:build": "npm --workspace=studio run build",
+    "studio:seed": "node studio/seed/import-demo.mjs",
+    "verify:prod": "node scripts/verify-production.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "lucide-react": "^1.85.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.8.2",
+    "vitest": "^5.1.2"
+  }
+}

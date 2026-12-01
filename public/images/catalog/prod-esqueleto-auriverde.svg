@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#EFEEE6"/>
+  <rect width="800" height="1000" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="760" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="960" x2="760" y2="960" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <clipPath id="esqClip">
+      <path d="M 265 180 L 325 180 C 345 270 455 270 475 180 L 535 180 C 540 285 575 340 595 365 L 595 825 L 205 825 L 205 365 C 225 340 260 285 265 180 Z"/>
+    </clipPath>
+    <path d="M 265 180 L 325 180 C 345 270 455 270 475 180 L 535 180 C 540 285 575 340 595 365 L 595 825 L 205 825 L 205 365 C 225 340 260 285 265 180 Z" fill="#125C36"/>
+    <g clip-path="url(#esqClip)">
+      <path d="M 205 420 L 595 300 L 595 385 L 205 505 Z" fill="#F2CD24"/>
+      <path d="M 205 525 L 595 405 L 595 430 L 205 550 Z" fill="#151A15"/>
+    </g>
+    <path d="M 325 180 C 345 270 455 270 475 180" fill="none" stroke="#151A15" stroke-width="14"/>
+    <path d="M 265 180 C 260 285 225 340 205 365" fill="none" stroke="#151A15" stroke-width="10"/>
+    <path d="M 535 180 C 540 285 575 340 595 365" fill="none" stroke="#151A15" stroke-width="10"/>
+  
+  </g>
+</svg>

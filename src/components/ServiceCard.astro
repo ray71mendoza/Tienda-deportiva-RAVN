@@ -1,0 +1,53 @@
+---
+import type { ServiceItem } from '@/domain/types';
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="flex flex-col overflow-hidden rounded-sm border border-[#d9d8ce] bg-white">
+  <div class="aspect-[4/3] overflow-hidden bg-[#efeee6]">
+    <img
+      src={service.image.url}
+      alt={service.image.alt}
+      width={service.image.width}
+      height={service.image.height}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="flex flex-1 flex-col justify-between p-5">
+    <div>
+      <span class="inline-block rounded-xs bg-[#e8f2ec] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#125c36]">
+        {service.inquiryType === 'advisory' ? 'Asesoría' : 'Taller textil'}
+      </span>
+      <h3 class="mt-2 font-display text-2xl font-bold uppercase leading-tight text-[#111511]">
+        <a href={`/taller/${service.slug}`} class="hover:text-[#125c36]">
+          {service.title}
+        </a>
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-[#565d54]">
+        {service.shortDescription}
+      </p>
+    </div>
+
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#efeee6] pt-3">
+      <a
+        href={`/taller/${service.slug}`}
+        class="text-sm font-bold text-[#125c36] underline underline-offset-4 hover:text-[#0c4226]"
+      >
+        Ver servicio
+      </a>
+      <a
+        href={`/taller?servicio=${service.slug}#cotizar`}
+        class="inline-flex min-h-[40px] items-center rounded-sm bg-[#111511] px-3.5 text-xs font-bold uppercase tracking-wider text-[#f2cd24] hover:bg-[#125c36] hover:text-white"
+      >
+        {service.inquiryType === 'advisory' ? 'Consultar' : 'Cotizar'}
+      </a>
+    </div>
+  </div>
+</article>

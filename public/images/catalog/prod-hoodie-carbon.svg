@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#EFEEE6"/>
+  <rect width="800" height="1000" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="760" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="960" x2="760" y2="960" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <path d="M 300 140 C 350 95 450 95 500 140 L 535 235 L 265 235 Z" fill="#151A15" opacity="0.92"/>
+    <path d="M 265 225 L 125 345 L 155 720 L 235 720 L 245 430 L 245 815 L 555 815 L 555 430 L 565 720 L 645 720 L 675 345 L 535 225 Z" fill="#151A15"/>
+    <rect x="245" y="765" width="310" height="50" fill="#232B23"/>
+    <rect x="155" y="685" width="80" height="35" fill="#232B23"/>
+    <rect x="565" y="685" width="80" height="35" fill="#232B23"/>
+    <rect x="245" y="340" width="310" height="36" fill="#125C36"/>
+    <rect x="245" y="376" width="310" height="12" fill="#F2CD24"/>
+    <path d="M 305 575 L 495 575 L 515 710 L 285 710 Z" fill="#232B23" opacity="0.45"/>
+    <line x1="370" y1="240" x2="370" y2="330" stroke="#F2CD24" stroke-width="5" stroke-linecap="round"/>
+    <line x1="430" y1="240" x2="430" y2="330" stroke="#F2CD24" stroke-width="5" stroke-linecap="round"/>
+  
+  </g>
+</svg>

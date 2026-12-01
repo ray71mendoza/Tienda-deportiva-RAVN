@@ -1,0 +1,60 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import CatalogExplorer from '@/features/catalog/CatalogExplorer';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCatalogIndex } from '@/lib/catalog-filter';
+
+export async function getStaticPaths() {
+  const data = await getStoreData();
+  return data.categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const data = await getStoreData();
+const { site, products, categories, collections } = data;
+const catalogIndex = buildCatalogIndex(products, categories, collections);
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tienda', href: '/tienda' },
+  { label: category.name },
+];
+---
+
+<BaseLayout
+  title={`${category.name} | ${site.brandName}`}
+  description={category.description}
+  canonicalPath={`/categorias/${category.slug}`}
+  ogImage={category.image.url}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+        Categoría de catálogo
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        {category.name}
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#d2d5ce] sm:text-base">
+        {category.description}
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <CatalogExplorer
+      client:load
+      items={catalogIndex}
+      categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+      collections={collections.map((c) => ({ slug: c.slug, name: c.name }))}
+      lockedCategory={category.slug}
+      isDemoPreview={site.environment === 'preview'}
+    />
+  </section>
+</BaseLayout>

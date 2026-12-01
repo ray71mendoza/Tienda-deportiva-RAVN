@@ -1,0 +1,72 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import CatalogExplorer from '@/features/catalog/CatalogExplorer';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCatalogIndex } from '@/lib/catalog-filter';
+
+export async function getStaticPaths() {
+  const data = await getStoreData();
+  return data.collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+const data = await getStoreData();
+const { site, products, categories, collections } = data;
+const catalogIndex = buildCatalogIndex(products, categories, collections);
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tienda', href: '/tienda' },
+  { label: collection.name },
+];
+---
+
+<BaseLayout
+  title={`${collection.name} | ${site.brandName}`}
+  description={collection.shortDescription}
+  canonicalPath={`/colecciones/${collection.slug}`}
+  ogImage={collection.image.url}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="grid items-center gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+            {collection.eyebrow}
+          </p>
+          <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+            {collection.name}
+          </h1>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#d2d5ce] sm:text-base">
+            {collection.story}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
+          <a href="/tienda" class="btn-outline-light text-sm">
+            Ver todo el catálogo
+          </a>
+          <a href="/taller#cotizar" class="btn-primary text-sm">
+            Personalizar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <CatalogExplorer
+      client:load
+      items={catalogIndex}
+      categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+      collections={collections.map((c) => ({ slug: c.slug, name: c.name }))}
+      lockedCollection={collection.slug}
+      isDemoPreview={site.environment === 'preview'}
+    />
+  </section>
+</BaseLayout>

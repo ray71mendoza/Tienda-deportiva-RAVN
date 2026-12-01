@@ -1,0 +1,36 @@
+---
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const data = await getStoreData();
+const { site } = data;
+---
+
+<BaseLayout
+  title={`Página no encontrada | ${site.brandName}`}
+  description="La ruta que buscas no existe o fue movida."
+  noindex={true}
+>
+  <section class="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
+    <span class="rounded-xs bg-[#111511] px-3 py-1 font-display text-xl font-bold uppercase tracking-widest text-[#f2cd24]">
+      Error 404
+    </span>
+    <h1 class="mt-4 font-display text-5xl font-extrabold uppercase text-[#111511] sm:text-6xl">
+      Esa jugada salió desviada
+    </h1>
+    <p class="mt-3 max-w-lg text-base text-[#565d54]">
+      La página o referencia que buscas no está disponible en este enlace. Puedes volver al inicio, explorar el catálogo o escribirnos.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/tienda" class="btn-primary">
+        Explorar la tienda
+      </a>
+      <a href="/" class="btn-outline">
+        Volver al inicio
+      </a>
+      <a href="/taller" class="btn-green">
+        Ir al taller
+      </a>
+    </div>
+  </section>
+</BaseLayout>

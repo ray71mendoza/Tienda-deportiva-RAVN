@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#EFEEE6"/>
+  <rect width="800" height="1000" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="760" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="960" x2="760" y2="960" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <rect x="115" y="385" width="570" height="210" rx="8" fill="#125C36"/>
+    <rect x="115" y="455" width="570" height="70" fill="#F2CD24"/>
+    <rect x="175" y="385" width="42" height="210" fill="#151A15"/>
+    <rect x="583" y="385" width="42" height="210" fill="#151A15"/>
+    <line x1="70" y1="395" x2="115" y2="395" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="395" x2="730" y2="395" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="414" x2="115" y2="414" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="414" x2="730" y2="414" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="433" x2="115" y2="433" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="433" x2="730" y2="433" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="452" x2="115" y2="452" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="452" x2="730" y2="452" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="471" x2="115" y2="471" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="471" x2="730" y2="471" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="490" x2="115" y2="490" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="490" x2="730" y2="490" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="509" x2="115" y2="509" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="509" x2="730" y2="509" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="528" x2="115" y2="528" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="528" x2="730" y2="528" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="547" x2="115" y2="547" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="547" x2="730" y2="547" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="566" x2="115" y2="566" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="566" x2="730" y2="566" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/><line x1="70" y1="585" x2="115" y2="585" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+           <line x1="685" y1="585" x2="730" y2="585" stroke="#F2CD24" stroke-width="6" stroke-linecap="round"/>
+  
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const data = await getStoreData();
+const { site, sizeGuides } = data;
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tienda', href: '/tienda' },
+  { label: 'Guía de tallas' },
+];
+---
+
+<BaseLayout
+  title={`Guía de tallas | ${site.brandName}`}
+  description="Tablas referenciales en centímetros para elegir camisetas, esqueletos, buzos, conjuntos infantiles y prendas para mascotas."
+  canonicalPath="/guia-de-tallas"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+        Sistema métrico (cm)
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        Guía de tallas
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-[#d2d5ce]">
+        Usa estas referencias en centímetros para orientarte antes de enviar tu solicitud. Ante cualquier duda entre dos tallas, confírmalo con nuestro equipo por WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Quick anchor jump links -->
+    <nav aria-label="Ir a una tabla de tallas" class="flex flex-wrap gap-2">
+      {
+        sizeGuides.map((guide) => (
+          <a
+            href={`#${guide.slug}`}
+            class="inline-flex min-h-[40px] items-center rounded-sm border border-[#d9d8ce] bg-white px-3.5 text-xs font-bold text-[#111511] hover:border-[#125c36] hover:text-[#125c36]"
+          >
+            {guide.garmentScope}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      sizeGuides.map((guide) => (
+        <article
+          id={guide.slug}
+          class="space-y-4 rounded-sm border border-[#d9d8ce] bg-white p-5 sm:p-7"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-3xl font-extrabold uppercase text-[#111511]">
+              {guide.title}
+            </h2>
+            {guide.isIllustrative && (
+              <span class="rounded-xs border border-[#e8cf7a] bg-[#fcf6d8] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#574000]">
+                Medidas ilustrativas · Confirmar por lote
+              </span>
+            )}
+          </div>
+
+          <p class="text-sm text-[#565d54]">{guide.note}</p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b-2 border-[#111511] bg-[#efeee6]">
+                  {guide.columns.map((col) => (
+                    <th class="px-4 py-2.5 font-bold text-[#111511]">{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#e3e2d8]">
+                {guide.rows.map((row) => (
+                  <tr>
+                    {row.map((cell, idx) => (
+                      <td
+                        class:list={[
+                          'px-4 py-2.5',
+                          idx === 0
+                            ? 'font-extrabold text-[#125c36]'
+                            : 'text-[#353b34]',
+                        ]}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {guide.howToMeasure.length > 0 && (
+            <div class="rounded-xs bg-[#f7f6f0] p-4 text-xs leading-relaxed text-[#565d54]">
+              <p class="font-bold uppercase tracking-wider text-[#111511]">
+                Cómo medir correctamente
+              </p>
+              <ul class="mt-1.5 list-disc space-y-1 pl-4">
+                {guide.howToMeasure.map((tip) => (
+                  <li>{tip}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

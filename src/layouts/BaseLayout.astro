@@ -1,0 +1,130 @@
+---
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@/styles/global.css';
+
+import AnnouncementBar from '@/components/AnnouncementBar.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { buildCartCatalogSnapshot, getStoreData } from '@/data/content-source';
+import CartDrawer from '@/features/cart/CartDrawer';
+import { buildCanonicalUrl } from '@/lib/format';
+import { buildBreadcrumbJsonLd, type BreadcrumbItem } from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown> | null;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogImage,
+  breadcrumbs,
+  structuredData,
+} = Astro.props;
+
+const data = await getStoreData();
+const { site } = data;
+const currentPath = Astro.url.pathname;
+const canonicalUrl = buildCanonicalUrl(site.siteUrl, canonicalPath ?? currentPath);
+const metaDescription = description ?? site.seoDefaultDescription;
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : buildCanonicalUrl(site.siteUrl, ogImage)
+  : buildCanonicalUrl(site.siteUrl, '/images/editorial/hero-tribuna.jpg');
+
+// Prevent indexing of preview deployments or intentionally non-indexed routes
+const shouldNoIndex = noindex || site.environment !== 'production';
+const cartSnapshot = buildCartCatalogSnapshot(data.products);
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? buildBreadcrumbJsonLd(breadcrumbs, site.siteUrl)
+    : null;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={site.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    {
+      breadcrumbSchema && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(breadcrumbSchema)}
+        />
+      )
+    }
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData)}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a href="#contenido-principal" class="skip-link">
+      Saltar al contenido principal
+    </a>
+
+    {
+      site.environment === 'preview' && (
+        <div
+          role="note"
+          class="bg-[#fcf6d8] px-4 py-1.5 text-center text-xs font-medium text-[#4a3700] border-b border-[#e5d287]"
+        >
+          Vista previa demostrativa: los productos, precios e imágenes referenciales son ilustrativos y están sujetos a confirmación final.
+        </div>
+      )
+    }
+
+    <AnnouncementBar site={site} />
+    <Header site={site} currentPath={currentPath} />
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer site={site} />
+
+    <CartDrawer
+      client:idle
+      siteUrl={site.siteUrl}
+      whatsappNumber={site.whatsappNumber}
+      isDemoPreview={site.environment === 'preview'}
+      catalogSnapshot={cartSnapshot}
+    />
+  </body>
+</html>

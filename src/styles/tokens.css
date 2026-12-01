@@ -1,0 +1,49 @@
+/* ============================================================================
+ * Design Tokens — Tienda Auriverde (Cartagena de Indias, Colombia)
+ * Centralized visual tokens so final branding can be adjusted in one place.
+ * ============================================================================ */
+
+:root {
+  /* Core Auriverde Palette (WCAG 2.2 AA validated combinations) */
+  --color-charcoal: #111511;
+  --color-charcoal-soft: #1d241d;
+  --color-charcoal-muted: #2a332a;
+  --color-green: #125c36;
+  --color-green-deep: #0c4226;
+  --color-green-tint: #e8f2ec;
+  --color-yellow: #f2cd24;
+  --color-yellow-hover: #e1bc12;
+  --color-yellow-tint: #fcf6d8;
+  --color-offwhite: #f7f6f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #efeee6;
+  --color-muted: #565d54; /* Contrast >= 6.1:1 on #F7F6F0 and >= 6.6:1 on #FFFFFF */
+  --color-border: #d9d8ce;
+  --color-border-strong: #b9b9ad;
+
+  /* Semantic Status Colors */
+  --color-available-bg: #e4f3ea;
+  --color-available-text: #0d4b2a;
+  --color-made-to-order-bg: #fdf2cc;
+  --color-made-to-order-text: #6a4c00;
+  --color-sold-out-bg: #ecece6;
+  --color-sold-out-text: #4c514a;
+  --color-danger-bg: #fdeceb;
+  --color-danger-text: #8c1d18;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout & Spacing */
+  --header-height: 4.5rem;
+  --container-max: 80rem; /* 1280px */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}

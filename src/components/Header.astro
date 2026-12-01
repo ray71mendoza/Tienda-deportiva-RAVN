@@ -1,0 +1,248 @@
+---
+import type { SiteSettings } from '@/domain/types';
+import { PRIMARY_NAV, SHOP_NAV_COLLECTIONS } from '@/lib/config';
+import HeaderCartTrigger from '@/features/cart/HeaderCartTrigger';
+
+interface Props {
+  site: SiteSettings;
+  currentPath: string;
+}
+
+const { site, currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-[#2a332a] bg-[#111511] text-[#f7f6f0]">
+  <div class="auriverde-rule" aria-hidden="true"></div>
+  <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <!-- Brand Wordmark -->
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 text-left no-underline"
+      aria-label={`${site.brandName} — Inicio`}
+    >
+      <span
+        aria-hidden="true"
+        class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xs border border-[#f2cd24]/50 bg-[#125c36] font-display text-lg font-extrabold tracking-wide text-[#f2cd24]"
+      >
+        TA
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-[#f7f6f0] group-hover:text-[#f2cd24] sm:text-[1.65rem]">
+          {site.brandName}
+        </span>
+        <span class="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#b9bfb6] sm:block">
+          {site.isProvisionalBrand ? 'Marca provisional · Cartagena' : site.city}
+        </span>
+      </span>
+    </a>
+
+    <!-- Primary Desktop Navigation -->
+    <nav aria-label="Navegación principal" class="hidden lg:flex lg:items-center lg:gap-1">
+      {
+        PRIMARY_NAV.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'rounded-sm px-3 py-2 text-sm font-semibold transition-colors',
+                active
+                  ? 'bg-[#1d241d] text-[#f2cd24]'
+                  : 'text-[#e2e5de] hover:bg-[#1d241d] hover:text-[#f2cd24]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Search, Cart, Mobile Menu -->
+    <div class="flex items-center gap-2">
+      <form
+        action="/tienda"
+        method="get"
+        role="search"
+        aria-label="Buscar productos en la tienda"
+        class="hidden md:flex md:items-center"
+      >
+        <label for="header-search-input" class="sr-only">
+          Buscar en el catálogo
+        </label>
+        <div class="relative flex items-center">
+          <input
+            id="header-search-input"
+            name="q"
+            type="search"
+            placeholder="Buscar camiseta, piluso..."
+            class="h-10 w-44 rounded-sm border border-[#2a332a] bg-[#1d241d] pl-3 pr-9 text-xs text-[#f7f6f0] placeholder:text-[#9ca399] focus:border-[#f2cd24] xl:w-56"
+          />
+          <button
+            type="submit"
+            aria-label="Ejecutar búsqueda"
+            class="absolute right-1 inline-flex h-8 w-8 items-center justify-center rounded-xs text-[#d2d5ce] hover:text-[#f2cd24]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <HeaderCartTrigger client:load />
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Abrir menú de navegación"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[#2a332a] bg-[#1d241d] text-[#f7f6f0] hover:border-[#f2cd24] hover:text-[#f2cd24] lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Secondary Shopping Collections Bar (Desktop) -->
+  <div class="hidden border-t border-[#1f271f] bg-[#161c16] lg:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+      <nav aria-label="Colecciones de la tienda" class="flex items-center gap-6">
+        {
+          SHOP_NAV_COLLECTIONS.map((col) => {
+            const active = currentPath === col.href;
+            return (
+              <a
+                href={col.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-xs font-bold uppercase tracking-wider transition-colors',
+                  col.isWorkshopLink
+                    ? 'text-[#f2cd24] hover:text-white'
+                    : active
+                      ? 'text-[#f2cd24] underline underline-offset-4'
+                      : 'text-[#cfd4cb] hover:text-[#f2cd24]',
+                ]}
+              >
+                {col.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+      <a
+        href="/contacto"
+        class="text-xs font-semibold text-[#cfd4cb] hover:text-[#f2cd24]"
+      >
+        Atención directa · {site.city}
+      </a>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-panel"
+    hidden
+    class="border-t border-[#2a332a] bg-[#161c16] px-4 pb-6 pt-4 lg:hidden"
+  >
+    <form
+      action="/tienda"
+      method="get"
+      role="search"
+      aria-label="Buscar productos móvil"
+      class="mb-4 flex gap-2"
+    >
+      <label for="mobile-search-input" class="sr-only">
+        Buscar productos
+      </label>
+      <input
+        id="mobile-search-input"
+        name="q"
+        type="search"
+        placeholder="Buscar camiseta, esqueleto, bandera..."
+        class="min-h-[44px] flex-1 rounded-sm border border-[#2a332a] bg-[#111511] px-3 text-sm text-[#f7f6f0] placeholder:text-[#9ca399]"
+      />
+      <button type="submit" class="btn-primary px-4 text-sm">
+        Buscar
+      </button>
+    </form>
+
+    <nav aria-label="Navegación principal móvil" class="flex flex-col gap-1">
+      {
+        PRIMARY_NAV.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-[44px] items-center rounded-sm px-3 text-base font-bold',
+                active
+                  ? 'bg-[#125c36] text-white'
+                  : 'text-[#f7f6f0] hover:bg-[#1d241d]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="mt-4 border-t border-[#2a332a] pt-4">
+      <p class="mb-2 px-3 text-[11px] font-bold uppercase tracking-widest text-[#f2cd24]">
+        Colecciones de tienda
+      </p>
+      <nav aria-label="Colecciones móvil" class="flex flex-col gap-1">
+        {
+          SHOP_NAV_COLLECTIONS.map((col) => (
+            <a
+              href={col.href}
+              class="flex min-h-[40px] items-center rounded-sm px-3 text-sm font-medium text-[#d2d5ce] hover:bg-[#1d241d] hover:text-[#f2cd24]"
+            >
+              {col.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+    if (!toggle || !panel) return;
+
+    function setOpen(next) {
+      panel.hidden = !next;
+      toggle.setAttribute('aria-expanded', String(next));
+      toggle.setAttribute(
+        'aria-label',
+        next ? 'Cerrar menú de navegación' : 'Abrir menú de navegación',
+      );
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(panel.hidden);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

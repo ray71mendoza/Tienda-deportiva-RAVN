@@ -1,0 +1,199 @@
+---
+import type { SiteSettings } from '@/domain/types';
+import { PRIMARY_NAV, SHOP_NAV_COLLECTIONS } from '@/lib/config';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+const generalWa = buildWhatsAppUrl(
+  site.whatsappNumber,
+  'Hola, quisiera información sobre productos o servicios del taller.',
+);
+
+const socialEntries = [
+  { label: 'Instagram', href: site.socialLinks.instagram },
+  { label: 'Facebook', href: site.socialLinks.facebook },
+  { label: 'TikTok', href: site.socialLinks.tiktok },
+  { label: 'X', href: site.socialLinks.x },
+].filter((item): item is { label: string; href: string } => Boolean(item.href));
+---
+
+<footer class="mt-auto border-t border-[#2a332a] bg-[#111511] text-[#d2d5ce]">
+  <div class="auriverde-rule" aria-hidden="true"></div>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Column -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            class="flex h-9 w-9 items-center justify-center rounded-xs bg-[#125c36] font-display text-lg font-extrabold text-[#f2cd24]"
+          >
+            TA
+          </span>
+          <span class="font-display text-2xl font-extrabold uppercase tracking-wider text-[#f7f6f0]">
+            {site.brandName}
+          </span>
+        </div>
+        <p class="text-sm leading-relaxed text-[#cfd4cb]">
+          {site.tagline} Emprendimiento textil independiente impulsado por hinchas en {site.city}.
+        </p>
+        <p class="text-xs leading-relaxed text-[#9ca399]">
+          Iniciativa independiente de la comunidad hincha; no es la tienda oficial del club Real Cartagena ni declara afiliación institucional.
+        </p>
+      </div>
+
+      <!-- Shop Collections -->
+      <div>
+        <h2 class="font-display text-lg font-bold uppercase tracking-wider text-[#f2cd24]">
+          Colecciones
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            SHOP_NAV_COLLECTIONS.map((col) => (
+              <li>
+                <a
+                  href={col.href}
+                  class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+                >
+                  {col.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/tienda"
+              class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+            >
+              Ver todo el catálogo
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Institutional & Help -->
+      <div>
+        <h2 class="font-display text-lg font-bold uppercase tracking-wider text-[#f2cd24]">
+          Información y ayuda
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            PRIMARY_NAV.filter((i) => i.href !== '/').map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/guia-de-tallas"
+              class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+            >
+              Guía de tallas
+            </a>
+          </li>
+          <li>
+            <a
+              href="/preguntas-frecuentes"
+              class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+            >
+              Preguntas frecuentes
+            </a>
+          </li>
+          <li>
+            <a
+              href="/envios-y-cambios"
+              class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+            >
+              Envíos y cambios
+            </a>
+          </li>
+          <li>
+            <a
+              href="/privacidad"
+              class="hover:text-[#f2cd24] hover:underline underline-offset-4"
+            >
+              Privacidad
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="space-y-3">
+        <h2 class="font-display text-lg font-bold uppercase tracking-wider text-[#f2cd24]">
+          Atención directa
+        </h2>
+        <p class="text-sm text-[#cfd4cb]">{site.city}</p>
+        {site.address && <p class="text-sm text-[#cfd4cb]">{site.address}</p>}
+        {site.hours && <p class="text-xs text-[#9ca399]">Horario: {site.hours}</p>}
+        {
+          site.businessEmail && (
+            <p class="text-sm">
+              <a
+                href={`mailto:${site.businessEmail}`}
+                class="text-[#f7f6f0] underline underline-offset-4 hover:text-[#f2cd24]"
+              >
+                {site.businessEmail}
+              </a>
+            </p>
+          )
+        }
+
+        <div class="pt-1">
+          {
+            generalWa.isConfigured && generalWa.url ? (
+              <a
+                href={generalWa.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full text-sm"
+              >
+                Escribir por WhatsApp
+              </a>
+            ) : (
+              <a href="/contacto" class="btn-primary w-full text-sm">
+                Ir a contacto y pedidos
+              </a>
+            )
+          }
+        </div>
+
+        {
+          socialEntries.length > 0 && (
+            <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+              {socialEntries.map((item) => (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-xs border border-[#2a332a] px-2.5 py-1.5 text-[#f7f6f0] hover:border-[#f2cd24] hover:text-[#f2cd24]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-[#232b23] pt-6 text-xs text-[#9ca399] sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {new Date().getFullYear()} {site.brandName}. {site.city}. Todos los precios publicados se expresan en pesos colombianos (COP).
+      </p>
+      <p>
+        Pedidos coordinados por WhatsApp · Sin pagos en línea en versión 1.
+      </p>
+    </div>
+  </div>
+</footer>

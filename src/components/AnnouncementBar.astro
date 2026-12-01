@@ -1,0 +1,28 @@
+---
+import type { SiteSettings } from '@/domain/types';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+const showAnnouncement = site.announcement.enabled && site.announcement.text.trim().length > 0;
+---
+
+{
+  showAnnouncement && (
+    <div class="bg-[#125c36] px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <span>{site.announcement.text}</span>
+        {site.announcement.href && site.announcement.ctaLabel && (
+          <a
+            href={site.announcement.href}
+            class="font-bold text-[#f2cd24] underline underline-offset-4 hover:text-white"
+          >
+            {site.announcement.ctaLabel}
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}

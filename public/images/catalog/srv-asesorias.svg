@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#EFEEE6"/>
+  <rect width="1200" height="900" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="1160" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="860" x2="1160" y2="860" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+      <rect x="150" y="130" width="900" height="640" rx="14" fill="#0B3E24" stroke="#F7F6F0" stroke-width="6"/>
+      <line x1="600" y1="130" x2="600" y2="770" stroke="#F7F6F0" stroke-width="4" opacity="0.6"/>
+      <circle cx="600" cy="450" r="110" fill="none" stroke="#F7F6F0" stroke-width="4" opacity="0.6"/>
+      <circle cx="340" cy="310" r="24" fill="#F2CD24"/>
+      <circle cx="430" cy="560" r="24" fill="#F2CD24"/>
+      <circle cx="770" cy="380" r="24" fill="#F7F6F0"/>
+      <path d="M 364 310 Q 520 260 740 370" fill="none" stroke="#F2CD24" stroke-width="8" stroke-dasharray="14 10"/>
+    
+  </g>
+</svg>

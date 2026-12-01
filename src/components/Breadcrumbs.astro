@@ -1,0 +1,55 @@
+---
+import type { BreadcrumbItem } from '@/lib/seo';
+
+interface Props {
+  items: BreadcrumbItem[];
+  dark?: boolean;
+}
+
+const { items, dark = false } = Astro.props;
+---
+
+<nav aria-label="Ruta de navegación" class="mb-5">
+  <ol
+    class:list={[
+      'flex flex-wrap items-center gap-1.5 text-xs font-medium',
+      dark ? 'text-[#d2d5ce]' : 'text-[#565d54]',
+    ]}
+  >
+    {
+      items.map((item, idx) => {
+        const isLast = idx === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-1.5">
+            {idx > 0 && (
+              <span aria-hidden="true" class="opacity-60">
+                /
+              </span>
+            )}
+            {item.href && !isLast ? (
+              <a
+                href={item.href}
+                class:list={[
+                  'underline-offset-4 hover:underline',
+                  dark ? 'hover:text-[#f2cd24]' : 'hover:text-[#125c36]',
+                ]}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span
+                aria-current={isLast ? 'page' : undefined}
+                class:list={[
+                  'font-semibold',
+                  dark ? 'text-[#f7f6f0]' : 'text-[#111511]',
+                ]}
+              >
+                {item.label}
+              </span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

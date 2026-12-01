@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-brand-charcoal: #111511;
+  --color-brand-charcoal-soft: #1d241d;
+  --color-brand-green: #125c36;
+  --color-brand-green-deep: #0c4226;
+  --color-brand-green-tint: #e8f2ec;
+  --color-brand-yellow: #f2cd24;
+  --color-brand-yellow-hover: #e1bc12;
+  --color-brand-yellow-tint: #fcf6d8;
+  --color-brand-offwhite: #f7f6f0;
+  --color-brand-surface: #ffffff;
+  --color-brand-surface-alt: #efeee6;
+  --color-brand-muted: #565d54;
+  --color-brand-border: #d9d8ce;
+
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-offwhite);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  /* Accessible visible focus styles */
+  :focus-visible {
+    outline: 3px solid var(--color-yellow);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-charcoal);
+  }
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100%;
+  z-index: 100;
+  background: var(--color-charcoal);
+  color: var(--color-yellow);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Editorial football-textile visual motifs */
+.auriverde-rule {
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-green) 0%, var(--color-green) 62%, var(--color-yellow) 62%, var(--color-yellow) 100%);
+}
+
+.pitch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.stitch-divider {
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+/* Button primitives */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  background-color: var(--color-yellow);
+  color: var(--color-charcoal);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-yellow-hover);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  background-color: var(--color-green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-green:hover {
+  background-color: var(--color-green-deep);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  background-color: transparent;
+  color: var(--color-charcoal);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1.5px solid var(--color-charcoal);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-offwhite);
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  background-color: transparent;
+  color: var(--color-offwhite);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border: 1.5px solid rgba(247, 246, 240, 0.7);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--color-offwhite);
+  color: var(--color-charcoal);
+  border-color: var(--color-offwhite);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,118 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import GuidedQuoteForm from '@/features/quotes/GuidedQuoteForm';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const data = await getStoreData();
+  return data.services
+    .filter((s) => s.status === 'confirmed')
+    .map((service) => ({
+      params: { slug: service.slug },
+      props: { service },
+    }));
+}
+
+const { service } = Astro.props;
+const data = await getStoreData();
+const { site, services } = data;
+const confirmedServices = services.filter((s) => s.status === 'confirmed');
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Taller y personalizados', href: '/taller' },
+  { label: service.title },
+];
+---
+
+<BaseLayout
+  title={`${service.title} | Taller ${site.brandName}`}
+  description={service.shortDescription}
+  canonicalPath={`/taller/${service.slug}`}
+  ogImage={service.image.url}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+        {service.inquiryType === 'advisory' ? 'Asesoría' : 'Servicio del taller'}
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        {service.title}
+      </h1>
+      <p class="mt-2 max-w-2xl text-base text-[#d2d5ce]">
+        {service.shortDescription}
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-5">
+        <div class="overflow-hidden rounded-sm border border-[#d9d8ce] bg-white">
+          <img
+            src={service.image.url}
+            alt={service.image.alt}
+            width={service.image.width}
+            height={service.image.height}
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+
+        <div class="space-y-4 rounded-sm border border-[#d9d8ce] bg-white p-6">
+          <h2 class="font-display text-2xl font-bold uppercase text-[#111511]">
+            ¿Cómo trabajamos este servicio?
+          </h2>
+          <p class="text-sm leading-relaxed text-[#353b34]">
+            {service.description}
+          </p>
+
+          {
+            service.useCases.length > 0 && (
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                  Pensado para
+                </h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[#565d54]">
+                  {service.useCases.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+
+          {
+            service.examples.length > 0 && (
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                  Ejemplos de aplicación
+                </h3>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[#565d54]">
+                  {service.examples.map((ex) => (
+                    <li>{ex}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" id="cotizar">
+        <GuidedQuoteForm
+          client:load
+          services={confirmedServices.map((s) => ({
+            slug: s.slug,
+            title: s.title,
+            inquiryType: s.inquiryType,
+          }))}
+          initialServiceSlug={service.slug}
+          whatsappNumber={site.whatsappNumber}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

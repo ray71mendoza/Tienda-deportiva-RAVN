@@ -1,0 +1,60 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const data = await getStoreData();
+const { site, policyPages } = data;
+const page = policyPages['envios-y-cambios'];
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Envíos y cambios' },
+];
+---
+
+<BaseLayout
+  title={`${page.title} | ${site.brandName}`}
+  description={page.subtitle}
+  canonicalPath="/envios-y-cambios"
+  noindex={page.status !== 'approved'}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <h1 class="font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        {page.title}
+      </h1>
+      <p class="mt-2 text-sm text-[#d2d5ce]">{page.subtitle}</p>
+    </div>
+  </section>
+
+  <article class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
+    {
+      page.status === 'draft' && (
+        <div
+          role="note"
+          class="rounded-sm border border-[#e8cf7a] bg-[#fcf6d8] p-4 text-sm font-medium text-[#574000]"
+        >
+          <strong>Documento borrador de vista previa:</strong> {page.lastUpdatedNote}
+        </div>
+      )
+    }
+
+    <div class="space-y-6 rounded-sm border border-[#d9d8ce] bg-white p-6 sm:p-8">
+      {
+        page.sections.map((section) => (
+          <section class="space-y-2">
+            <h2 class="font-display text-2xl font-bold uppercase text-[#111511]">
+              {section.heading}
+            </h2>
+            {section.paragraphs.map((p) => (
+              <p class="text-sm leading-relaxed text-[#353b34]">{p}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</BaseLayout>

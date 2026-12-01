@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="960" height="720" fill="#161C16"/>
+  <rect width="960" height="720" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="920" y2="40" stroke="rgba(242,205,36,0.22)" stroke-width="1.5"/>
+  <line x1="40" y1="680" x2="920" y2="680" stroke="rgba(242,205,36,0.22)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <rect x="60" y="560" width="520" height="16" fill="#125C36"/>
+    <rect x="580" y="560" width="320" height="16" fill="#F2CD24"/>
+    
+    <g transform="translate(75, 70) scale(0.5)">
+    <rect x="150" y="190" width="220" height="220" rx="28" fill="#125C36" stroke="#F7F6F0" stroke-width="14"/>
+    <circle cx="260" cy="300" r="64" fill="#F2CD24"/>
+    <rect x="235" y="275" width="50" height="50" fill="#151A15" transform="rotate(45 260 300)"/>
+
+    <polygon points="540,180 650,245 650,375 540,440 430,375 430,245" fill="#151A15" stroke="#F7F6F0" stroke-width="14"/>
+    <polygon points="540,225 612,268 612,352 540,395 468,352 468,268" fill="#F2CD24"/>
+    <polygon points="540,260 580,284 580,336 540,360 500,336 500,284" fill="#125C36"/>
+
+    <rect x="180" y="480" width="440" height="165" rx="82" fill="#F2CD24" stroke="#F7F6F0" stroke-width="14"/>
+    <rect x="225" y="522" width="350" height="80" rx="40" fill="#125C36"/>
+    <rect x="265" y="552" width="270" height="20" rx="10" fill="#F2CD24"/>
+
+    <circle cx="290" cy="755" r="82" fill="#151A15" stroke="#F7F6F0" stroke-width="14"/>
+    <circle cx="290" cy="755" r="46" fill="#125C36"/>
+    <rect x="445" y="690" width="185" height="130" rx="22" fill="#125C36" stroke="#F7F6F0" stroke-width="14"/>
+    <path d="M 475 755 L 600 755" stroke="#F2CD24" stroke-width="24" stroke-linecap="round"/>
+  </g>
+    <g transform="translate(495, 80) scale(0.5)">
+      <rect x="85" y="455" width="630" height="62" rx="18" fill="#151A15"/>
+      <path d="M 190 365 C 240 310 560 310 610 365 L 645 585 C 580 650 220 650 155 585 Z" fill="#151A15"/>
+      <path d="M 215 415 L 585 415" stroke="#F2CD24" stroke-width="14" stroke-linecap="round"/>
+      <rect x="225" y="475" width="350" height="95" rx="14" fill="#125C36"/>
+      <rect x="225" y="520" width="350" height="16" fill="#F2CD24"/>
+    </g>
+  
+  
+  </g>
+</svg>

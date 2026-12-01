@@ -1,0 +1,17 @@
+name = "tienda-auriverde-cartagena"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./dist"
+
+[vars]
+PUBLIC_SITE_ENV = "preview"
+CONTACT_ALLOWED_ORIGINS = "http://localhost:4321,http://localhost:8788"
+CONTACT_DEV_DRY_RUN = "true"
+
+# Configure in Cloudflare Pages dashboard (Secrets / KV) for production:
+# - RESEND_API_KEY (or SMTP / MailChannels / Postmark adapter key)
+# - CONTACT_TO_EMAIL
+# - CONTACT_FROM_EMAIL
+# - TURNSTILE_SECRET_KEY (optional Cloudflare Turnstile verification)
+# [[kv_namespaces]]
+# binding = "CONTACT_RATE_LIMIT"
+# id = "<CLOUDFLARE_KV_NAMESPACE_ID>"

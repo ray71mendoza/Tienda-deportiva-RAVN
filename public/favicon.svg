@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tienda Auriverde">
+  <rect width="64" height="64" rx="8" fill="#111511" />
+  <rect x="0" y="48" width="40" height="8" fill="#125C36" />
+  <rect x="40" y="48" width="24" height="8" fill="#F2CD24" />
+  <text x="32" y="38" text-anchor="middle" font-family="Arial Narrow, sans-serif" font-weight="800" font-size="28" fill="#F7F6F0" letter-spacing="1">TA</text>
+</svg>

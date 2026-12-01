@@ -1,0 +1,63 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getStoreData } from '@/data/content-source';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const data = await getStoreData();
+const { site, socialProjects } = data;
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'La barra y labor social', href: '/la-barra' },
+  { label: 'Labor social' },
+];
+---
+
+<BaseLayout
+  title={`Labor social | ${site.brandName}`}
+  description="Iniciativas comunitarias y proyectos verificados de la comunidad hincha en Cartagena de Indias."
+  canonicalPath="/labor-social"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+        Iniciativas comunitarias
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        Labor social
+      </h1>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    {
+      socialProjects.length > 0 ? (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {socialProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      ) : (
+        <div class="rounded-sm border border-[#d9d8ce] bg-white px-6 py-14 text-center">
+          <p class="font-display text-3xl font-bold uppercase text-[#111511]">
+            Estamos preparando este espacio para compartir nuestros proyectos.
+          </p>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#565d54]">
+            Solo publicamos proyectos sociales verificados y aprobados por los responsables de la organización, acompañados de fotografías reales.
+          </p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a href="/la-barra" class="btn-outline text-sm">
+              Volver a La barra
+            </a>
+            <a href="/contacto" class="btn-green text-sm">
+              Escribir a la organización
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

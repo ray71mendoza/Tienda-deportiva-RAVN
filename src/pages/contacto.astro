@@ -1,0 +1,170 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import ContactForm from '@/features/contact/ContactForm';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildWhatsAppUrl } from '@/lib/whatsapp';
+
+const data = await getStoreData();
+const { site } = data;
+
+const waDirect = buildWhatsAppUrl(
+  site.whatsappNumber,
+  'Hola, quisiera consultar información sobre la tienda o el taller.',
+);
+
+const socialLinks = [
+  { label: 'Instagram', href: site.socialLinks.instagram },
+  { label: 'Facebook', href: site.socialLinks.facebook },
+  { label: 'TikTok', href: site.socialLinks.tiktok },
+  { label: 'X', href: site.socialLinks.x },
+].filter((item): item is { label: string; href: string } => Boolean(item.href));
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Contacto' },
+];
+---
+
+<BaseLayout
+  title={`Contacto | ${site.brandName}`}
+  description={`Canales directos de atención en ${site.city}: WhatsApp para pedidos y cotizaciones y formulario de contacto por correo.`}
+  canonicalPath="/contacto"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+        Atención directa · {site.city}
+      </p>
+      <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        Contacto
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm text-[#d2d5ce] sm:text-base">
+        Escríbenos por WhatsApp si quieres agilizar un pedido o cotización del taller, o utiliza el formulario de correo para consultas generales.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Left: Direct Channels -->
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="space-y-4 rounded-sm border border-[#d9d8ce] bg-[#111511] p-6 text-[#f7f6f0]">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+            Canal principal para pedidos
+          </p>
+          <h2 class="font-display text-3xl font-extrabold uppercase leading-none">
+            Atención por WhatsApp
+          </h2>
+          <p class="text-sm leading-relaxed text-[#d2d5ce]">
+            Para confirmar disponibilidad, tallas, entregas en Cartagena o cotizar trabajos personalizados en el taller.
+          </p>
+          {
+            waDirect.isConfigured && waDirect.url ? (
+              <a
+                href={waDirect.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full"
+              >
+                Abrir chat en WhatsApp
+              </a>
+            ) : (
+              <div class="rounded-xs border border-[#2a332a] bg-[#161c16] p-3 text-xs leading-relaxed text-[#cfd4cb]">
+                En esta vista previa puedes armar tu lista en el{' '}
+                <a href="/carrito" class="font-bold text-[#f2cd24] underline">
+                  carrito
+                </a>{' '}
+                o preparar una cotización en el{' '}
+                <a href="/taller#cotizar" class="font-bold text-[#f2cd24] underline">
+                  taller
+                </a>{' '}
+                para copiar el mensaje listo.
+              </div>
+            )
+          }
+        </div>
+
+        <div class="space-y-4 rounded-sm border border-[#d9d8ce] bg-white p-6 text-sm">
+          <h2 class="font-display text-2xl font-bold uppercase text-[#111511]">
+            Información verificada
+          </h2>
+          <dl class="space-y-3">
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                Ciudad
+              </dt>
+              <dd class="mt-0.5 text-[#111511]">{site.city}</dd>
+            </div>
+            {
+              site.address && (
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                    Dirección
+                  </dt>
+                  <dd class="mt-0.5 text-[#111511]">{site.address}</dd>
+                </div>
+              )
+            }
+            {
+              site.hours && (
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                    Horario de atención
+                  </dt>
+                  <dd class="mt-0.5 text-[#111511]">{site.hours}</dd>
+                </div>
+              )
+            }
+            {
+              site.businessEmail && (
+                <div>
+                  <dt class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                    Correo electrónico
+                  </dt>
+                  <dd class="mt-0.5">
+                    <a
+                      href={`mailto:${site.businessEmail}`}
+                      class="font-semibold text-[#125c36] underline underline-offset-4"
+                    >
+                      {site.businessEmail}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+
+          {
+            socialLinks.length > 0 && (
+              <div class="border-t border-[#efeee6] pt-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#125c36]">
+                  Redes oficiales
+                </p>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {socialLinks.map((social) => (
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-[40px] items-center rounded-sm border border-[#111511] px-3 text-xs font-bold text-[#111511] hover:bg-[#111511] hover:text-[#f2cd24]"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </aside>
+
+      <!-- Right: Protected Email Contact Form -->
+      <div class="lg:col-span-7">
+        <ContactForm client:load whatsappNumber={site.whatsappNumber} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

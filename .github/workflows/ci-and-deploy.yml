@@ -1,0 +1,44 @@
+name: CI y despliegue (Cloudflare Pages / Sanity Publish)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Triggered by a protected Sanity Webhook -> GitHub repository_dispatch
+  # (Keep webhook secrets in Sanity / GitHub Secrets; never in public CMS fields)
+  repository_dispatch:
+    types: [sanity-content-published]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run studio:build
+
+  # Optional Cloudflare Pages Deploy Hook step (enabled once secrets exist in GitHub)
+  trigger-cloudflare-pages:
+    needs: verify
+    if: github.event_name == 'repository_dispatch' && vars.ENABLE_CLOUDFLARE_DEPLOY_HOOK == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar compilación en Cloudflare Pages
+        env:
+          CF_PAGES_DEPLOY_HOOK_URL: ${{ secrets.CF_PAGES_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_PAGES_DEPLOY_HOOK_URL" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK_URL no configurado."
+            exit 1
+          fi
+          curl -fsS -X POST "$CF_PAGES_DEPLOY_HOOK_URL"

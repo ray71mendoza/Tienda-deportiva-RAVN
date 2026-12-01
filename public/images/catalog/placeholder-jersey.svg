@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1000" fill="#E4DFCE"/>
+  <rect width="800" height="1000" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="760" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="960" x2="760" y2="960" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+    <clipPath id="jerseyClip">
+      <path d="M 290 185 L 225 205 L 115 315 L 175 405 L 225 360 L 225 820 L 575 820 L 575 360 L 625 405 L 685 315 L 575 205 L 510 185 C 475 232 325 232 290 185 Z"/>
+    </clipPath>
+    <path d="M 290 185 L 225 205 L 115 315 L 175 405 L 225 360 L 225 820 L 575 820 L 575 360 L 625 405 L 685 315 L 575 205 L 510 185 C 475 232 325 232 290 185 Z" fill="#125C36"/>
+    <path d="M 225 205 L 115 315 L 175 405 L 225 360 Z" fill="#125C36"/>
+    <path d="M 575 205 L 685 315 L 625 405 L 575 360 Z" fill="#125C36"/>
+    <g clip-path="url(#jerseyClip)">
+      
+      <path d="M 225 270 L 575 430 L 575 495 L 225 335 Z" fill="#F2CD24" opacity="0.95"/>
+      <path d="M 225 355 L 575 515 L 575 542 L 225 382 Z" fill="#151A15" opacity="0.9"/>
+    
+    </g>
+    <path d="M 290 185 C 325 245 475 245 510 185" fill="none" stroke="#151A15" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 122 308 L 182 398" stroke="#151A15" stroke-width="10"/>
+    <path d="M 678 308 L 618 398" stroke="#151A15" stroke-width="10"/>
+    <line x1="225" y1="802" x2="575" y2="802" stroke="#151A15" stroke-width="4" stroke-dasharray="10 8" opacity="0.65"/>
+  
+  </g>
+</svg>

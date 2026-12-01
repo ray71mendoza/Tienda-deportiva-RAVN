@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(17,21,17,0.045)" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#111511" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#EFEEE6"/>
+  <rect width="1200" height="900" fill="url(#weave)"/>
+  <line x1="40" y1="40" x2="1160" y2="40" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <line x1="40" y1="860" x2="1160" y2="860" stroke="rgba(18,92,54,0.12)" stroke-width="1.5"/>
+  <g filter="url(#softShadow)">
+    
+      <rect x="200" y="140" width="800" height="620" rx="12" fill="#151A15"/>
+      <rect x="260" y="200" width="680" height="500" rx="6" fill="none" stroke="#F2CD24" stroke-width="10"/>
+      <rect x="330" y="270" width="540" height="360" fill="#125C36"/>
+      <rect x="260" y="425" width="680" height="54" fill="#F2CD24"/>
+    
+  </g>
+</svg>

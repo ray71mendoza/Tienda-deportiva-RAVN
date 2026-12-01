@@ -1,0 +1,57 @@
+---
+import type { SocialProject } from '@/domain/types';
+
+interface Props {
+  project: SocialProject;
+}
+
+const { project } = Astro.props;
+
+const statusLabel =
+  project.status === 'en-curso'
+    ? 'En curso'
+    : project.status === 'finalizado'
+      ? 'Realizado'
+      : 'En preparación';
+---
+
+<article class="flex flex-col overflow-hidden rounded-sm border border-[#d9d8ce] bg-white">
+  {
+    project.coverImage && (
+      <div class="aspect-[16/10] overflow-hidden bg-[#efeee6]">
+        <img
+          src={project.coverImage.url}
+          alt={project.coverImage.alt}
+          width={project.coverImage.width}
+          height={project.coverImage.height}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    )
+  }
+  <div class="flex flex-1 flex-col justify-between p-5">
+    <div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="rounded-xs bg-[#e8f2ec] px-2 py-0.5 font-bold uppercase tracking-wider text-[#125c36]">
+          {statusLabel}
+        </span>
+        {project.period && <span class="text-[#565d54]">{project.period}</span>}
+        {project.location && <span class="text-[#565d54]">· {project.location}</span>}
+      </div>
+      <h3 class="mt-2 font-display text-2xl font-bold uppercase text-[#111511]">
+        <a href={`/labor-social/${project.slug}`} class="hover:text-[#125c36]">
+          {project.title}
+        </a>
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-[#565d54]">{project.summary}</p>
+    </div>
+    <a
+      href={`/labor-social/${project.slug}`}
+      class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#125c36] underline underline-offset-4 hover:text-[#0c4226]"
+    >
+      Leer historia completa <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

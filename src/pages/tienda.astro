@@ -1,0 +1,55 @@
+---
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { getStoreData } from '@/data/content-source';
+import CatalogExplorer from '@/features/catalog/CatalogExplorer';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildCatalogIndex } from '@/lib/catalog-filter';
+
+const data = await getStoreData();
+const { site, products, categories, collections } = data;
+const catalogIndex = buildCatalogIndex(products, categories, collections);
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Tienda' },
+];
+---
+
+<BaseLayout
+  title={`Tienda y catálogo | ${site.brandName}`}
+  description="Explora camisetas, esqueletos, pilusos, gorras, banderas y accesorios auriverdes en Cartagena de Indias. Filtra por talla, color o disponibilidad y pide por WhatsApp."
+  canonicalPath="/tienda"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="border-b border-[#d9d8ce] bg-[#111511] py-10 text-[#f7f6f0]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={breadcrumbs} dark />
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#f2cd24]">
+            Catálogo completo
+          </p>
+          <h1 class="mt-1 font-display text-4xl font-extrabold uppercase sm:text-5xl">
+            Tienda Auriverde
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#d2d5ce] sm:text-base">
+            Filtra por colección, tipo de prenda, talla, color o disponibilidad. ¿Necesitas un diseño especial para tu equipo o parche? Pasa por el taller.
+          </p>
+        </div>
+        <a href="/taller#cotizar" class="btn-primary shrink-0 self-start md:self-auto">
+          Personalizar con el taller
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <CatalogExplorer
+      client:load
+      items={catalogIndex}
+      categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+      collections={collections.map((c) => ({ slug: c.slug, name: c.name }))}
+      isDemoPreview={site.environment === 'preview'}
+    />
+  </section>
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import type { Product } from '@/domain/types';
+import AvailabilityBadge from './AvailabilityBadge.astro';
+import PriceDisplay from './PriceDisplay.astro';
+
+interface Props {
+  product: Product;
+  showDemoBadge?: boolean;
+}
+
+const { product, showDemoBadge = false } = Astro.props;
+const image = product.images[0]!;
+const colorsCount = new Set(product.variants.map((v) => v.color)).size;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-sm border border-[#d9d8ce] bg-white transition-colors hover:border-[#125c36]">
+  <a
+    href={`/productos/${product.slug}`}
+    class="relative block aspect-[4/5] overflow-hidden bg-[#efeee6]"
+  >
+    <img
+      src={image.url}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+    <div class="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+      {
+        product.badge && (
+          <span class="rounded-xs bg-[#111511] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#f2cd24]">
+            {product.badge}
+          </span>
+        )
+      }
+      {
+        showDemoBadge && image.isIllustrative && (
+          <span class="rounded-xs bg-white/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#565d54]">
+            Referencia ilustrativa
+          </span>
+        )
+      }
+    </div>
+  </a>
+
+  <div class="flex flex-1 flex-col justify-between p-4">
+    <div>
+      <div class="mb-2 flex items-center justify-between gap-2">
+        <AvailabilityBadge status={product.availability} />
+        {
+          colorsCount > 1 && (
+            <span class="text-xs font-medium text-[#565d54]">
+              {colorsCount} colores
+            </span>
+          )
+        }
+      </div>
+
+      <h3 class="font-sans text-base font-bold leading-snug text-[#111511]">
+        <a
+          href={`/productos/${product.slug}`}
+          class="hover:text-[#125c36] hover:underline underline-offset-4"
+        >
+          {product.name}
+        </a>
+      </h3>
+
+      <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#565d54]">
+        {product.shortDescription}
+      </p>
+    </div>
+
+    <div class="mt-4 flex items-end justify-between gap-2 border-t border-[#efeee6] pt-3">
+      <div>
+        <PriceDisplay product={product} />
+        {
+          product.provenance === 'demo' && product.priceMode !== 'quote' && (
+            <span class="block text-[10px] font-medium text-[#565d54]">
+              Precio ilustrativo
+            </span>
+          )
+        }
+      </div>
+      <a
+        href={`/productos/${product.slug}`}
+        class="inline-flex min-h-[38px] items-center rounded-sm border border-[#111511] px-3 text-xs font-bold uppercase tracking-wide text-[#111511] transition-colors hover:bg-[#111511] hover:text-[#f7f6f0]"
+      >
+        Ver detalles
+      </a>
+    </div>
+  </div>
+</article>

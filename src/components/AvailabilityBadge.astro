@@ -1,0 +1,39 @@
+---
+import type { AvailabilityStatus } from '@/domain/types';
+import { availabilityLabel } from '@/lib/format';
+
+interface Props {
+  status: AvailabilityStatus;
+  size?: 'sm' | 'md';
+}
+
+const { status, size = 'sm' } = Astro.props;
+
+const styleByStatus: Record<AvailabilityStatus, string> = {
+  available: 'bg-[#e4f3ea] text-[#0d4b2a] border-[#b7dec5]',
+  madeToOrder: 'bg-[#fdf2cc] text-[#6a4c00] border-[#e8cf7a]',
+  soldOut: 'bg-[#ecece6] text-[#4c514a] border-[#cdcdc4]',
+};
+
+const sizeClass =
+  size === 'md' ? 'px-3 py-1 text-xs' : 'px-2 py-0.5 text-[11px]';
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-xs border font-bold uppercase tracking-wider',
+    styleByStatus[status],
+    sizeClass,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={[
+      'h-1.5 w-1.5 rounded-full',
+      status === 'available' && 'bg-[#125c36]',
+      status === 'madeToOrder' && 'bg-[#b38200]',
+      status === 'soldOut' && 'bg-[#697066]',
+    ]}
+  />
+  {availabilityLabel(status)}
+</span>
